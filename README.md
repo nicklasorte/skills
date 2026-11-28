@@ -26,8 +26,9 @@ Portable, independent AI-agent skills for spectrum engineering, regulatory writi
 | [Loop and Graph Workflow](skills/loop-graph-workflow/SKILL.md) | Run substantive work as checked loops in a staged pipeline with one final approval gate |
 | [Senior Meeting Frame](skills/senior-meeting-frame/SKILL.md) | One-slide, one-pager, read-ahead, or spoken opener for senior decision meetings |
 | [Dataviz Resources](skills/dataviz-resources/SKILL.md) | Polished one-page Python data visualizations, plus library and mapping picks |
+| [MATLAB Code to Report](skills/matlab-code-to-report/SKILL.md) | Trace a MATLAB entry point across repos into a cited methodology report, or check a draft report against the code |
 
-The catalog contains **20 skills**: 19 specialists and one router. Install only the specialists relevant to your work.
+The catalog contains **21 skills**: 20 specialists and one router. Install only the specialists relevant to your work.
 
 ## Structure
 
@@ -50,6 +51,7 @@ A skill's handoff instruction is **not an executable call**. The Copilot agent m
 | Agency comment matrix | Comment Resolution | NTIA-Review for cross-cutting findings |
 | MATLAB code or plot implementation | MATLAB Built-in First | MATLAB2Paper for requested report traceability |
 | MATLAB results into a technical paper | MATLAB2Paper | MATLAB Built-in First for code changes or execution |
+| Explain or document what a MATLAB entry point does, or check a draft against it | MATLAB Code to Report | MATLAB Built-in First only for code changes; Google Developer Writing Style for prose |
 | NTIA PowerPoint talking deck | NTIA Talking Deck | Made to Stick Briefing, Slide Design, Google Developer Writing Style |
 | Briefing story or deck-message critique | Made to Stick Briefing | Slide Design for existing visuals |
 | Figure, chart, table, map, or layout | Slide Design | MATLAB Built-in First for MATLAB plotting code |
