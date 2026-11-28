@@ -22,8 +22,12 @@ Portable, independent AI-agent skills for spectrum engineering, regulatory writi
 | [Oxford Tutorial Lessons](skills/oxford-tutorial-lessons/SKILL.md) | Weekly question, short paper, and Socratic review format |
 | [STE100 Writing](skills/ste100-writing/SKILL.md) | Write and audit ASD-STE100 Simplified Technical English |
 | [Ambition Upgrade](skills/ambition-upgrade/SKILL.md) | Raise the altitude, depth, and range of substantive work requests, then run the upgrade |
+| [Red Team Review](skills/red-team-review/SKILL.md) | Independent adversarial review of code, analyses, briefs, and filings, with a refutation pass and a review report |
+| [Loop and Graph Workflow](skills/loop-graph-workflow/SKILL.md) | Run substantive work as checked loops in a staged pipeline with one final approval gate |
+| [Senior Meeting Frame](skills/senior-meeting-frame/SKILL.md) | One-slide, one-pager, read-ahead, or spoken opener for senior decision meetings |
+| [Dataviz Resources](skills/dataviz-resources/SKILL.md) | Polished one-page Python data visualizations, plus library and mapping picks |
 
-The catalog contains **15 skills**: 14 specialists and one router. Install only the specialists relevant to your work.
+The catalog contains **20 skills**: 19 specialists and one router. Install only the specialists relevant to your work.
 
 ## Structure
 
@@ -53,6 +57,10 @@ A skill's handoff instruction is **not an executable call**. The Copilot agent m
 | Explicit ASD-STE100 writing or audit | STE100 Writing | Google Developer Writing Style for nonconflicting formatting |
 | General technical editing | Google Developer Writing Style | Domain owner for requested substantive checks |
 | Explicit readiness assessment | NTIA Quality Gate | Relevant specialist for evidence only |
+| Independent adversarial review of code, analysis, or a brief | Red Team Review | MATLAB Built-in First for MATLAB code; NTIA-Review for a separate policy or technical review |
+| Multi-step work that needs checks at each step and one approval gate | Loop and Graph Workflow | The specialist that owns each step's deliverable |
+| Opener for a senior decision meeting | Senior Meeting Frame | NTIA Talking Deck and Slide Design for a one-slide version |
+| Polished one-page chart or figure in Python | Dataviz Resources | Slide Design for NTIA style and honesty rules; it wins on conflicts |
 
 **Ownership:** the skill producing the requested artifact owns the workflow. Specialist contributions return to that owner; specialists do not recursively dispatch each other. Preserve source versions, decision status, and unresolved issues across handoffs.
 

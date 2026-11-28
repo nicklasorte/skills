@@ -31,9 +31,14 @@ Identify the user's decision or deliverable, available sources, authorized actio
 | Design weekly technical lessons, learner assignments, or mentor guides | oxford-tutorial-lessons | matlab-builtin-first only when producing or testing MATLAB code; google-developer-writing-style for prose |
 | Write or audit ASD-STE100 controlled language | ste100-writing | google-developer-writing-style for nonconflicting formatting only |
 | General technical writing or copyediting | google-developer-writing-style | ste100-writing only when controlled language is explicitly requested or necessary for the specified procedure |
+| Independent adversarial review of code, an analysis, or a brief | red-team-review | matlab-builtin-first for MATLAB code; ntia-review only for a distinct policy or technical review |
+| Multi-step work that needs per-step checks and one approval gate | loop-graph-workflow | The specialist that owns each step's deliverable |
+| Open a meeting with a senior decision-maker | senior-meeting-frame | ntia-talking-deck and slide-design only for a one-slide version |
+| Polished one-page chart or figure built in Python | dataviz-resources | slide-design for NTIA style and honesty rules; slide-design wins on conflicts |
 
 ## Ownership and precedence
 
+- **Review is separate from drafting:** red-team-review attacks finished work and writes its own report; it never edits the work it reviews.
 - **Deliverable owner wins:** ntia-talking-deck owns the deck file and template mechanics; made-to-stick-briefing owns briefing message and accuracy of memorable framing; slide-design owns chart and visual presentation; matlab-builtin-first owns MATLAB code choices; matlab2paper owns code-to-paper traceability; oxford-tutorial-lessons owns the training format; ste100-writing owns controlled-language constraints.
 - **Specific rules override general style:** STE100 governs requested controlled-language text over Google style. NTIA template/brand and filing conventions override generic visual or writing preferences where they apply. Substantive technical and legal accuracy outrank all style rules.
 - **Don't widen a request:** a deck critique is not permission to build a PPTX; a figure request is not a deck request; code review is not automatically a paper rewrite; training design is not authorization to run MATLAB.
