@@ -25,7 +25,7 @@ Portable, independent AI-agent skills for spectrum engineering, regulatory writi
 | [Red Team Review](skills/red-team-review/SKILL.md) | Independent adversarial review of code, analyses, briefs, and filings, with a refutation pass and a review report |
 | [Loop and Graph Workflow](skills/loop-graph-workflow/SKILL.md) | Run substantive work as checked loops in a staged pipeline with one final approval gate |
 | [Senior Meeting Frame](skills/senior-meeting-frame/SKILL.md) | One-slide, one-pager, read-ahead, or spoken opener for senior decision meetings |
-| [Dataviz Resources](skills/dataviz-resources/SKILL.md) | Polished one-page Python data visualizations, plus library and mapping picks |
+| [Dataviz Resources](skills/dataviz-resources/SKILL.md) | Polished one-page Python data visualizations, site and facility maps, plus library and mapping picks |
 | [MATLAB Code to Report](skills/matlab-code-to-report/SKILL.md) | Trace a MATLAB entry point across repos into a cited methodology report, or check a draft report against the code |
 
 The catalog contains **21 skills**: 20 specialists and one router. Install only the specialists relevant to your work.

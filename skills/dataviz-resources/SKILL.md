@@ -1,6 +1,6 @@
 ---
 name: "dataviz-resources"
-description: "Build beautiful, modern one-page data visualizations in Python, and find libraries, galleries, and mapping tools to go with them. Use for polished one-page charts, restyling, CDFs, coverage heat maps, zone maps, and library picks."
+description: "Build polished one-page data visualizations in Python and find libraries and mapping tools. Use for charts, CDFs, coverage heat maps, zone maps, site and facility maps, and library picks."
 ---
 
 # One-page data visualizations in Python
@@ -13,11 +13,12 @@ This skill gives you a tested toolkit for finished one-page charts, plus an inde
 | --- | --- |
 | A finished, static one-pager (PNG, PDF, SVG) | Use the toolkit below |
 | NTIA or other work-product figures | Use the toolkit with `theme="ntia"` and follow `slide-design` |
-| Native, editable PowerPoint charts | Use `slide-design` and the `pptx` skill, not this toolkit |
+| Native, editable PowerPoint charts | Use `slide-design` and the `pptx` skill, not this toolkit. For a native map, also follow the [site maps](#site-maps) build rules. |
 | MATLAB figures | Use `matlab-builtin-first` |
 | Interactive charts, dashboards, or maps in a browser | Pick a library from [references/index.md](references/index.md) |
 | A library recommendation or example code | Open [references/index.md](references/index.md) |
 | A map and you're unsure which map type fits | Use the [map type examples](#map-type-examples) below |
+| A map of sites or facilities that differ by type, owner, or status | Use the [site maps](#site-maps) section below |
 
 If a link in the index is dead, search the web for the library name plus "gallery" before you say a resource is unavailable.
 
@@ -104,6 +105,7 @@ For NTIA work, use the `slide-design` skill together with this one. If the two d
 ## Install and limits
 
 - Needs Python with matplotlib, numpy, and Pillow. `zones_map_geo` also needs `pip install geopandas contextily`, and the tiles need internet access.
+- Site maps need `pyproj` and `shapely`, plus the `us-atlas` and `world-atlas` TopoJSON packages (`npm pack us-atlas world-atlas`, which works without general internet access). Native PowerPoint maps also need `python-pptx`.
 - The `modern` theme uses the Inter font. If it isn't installed, matplotlib falls back to a default font and the wrapping may shift, so re-run the review.
 - The NTIA theme uses Liberation Serif or Times. Check the PDF fonts if the page goes into an official product.
 - The recipes were tested on synthetic data. Check units, thresholds, and sources against your own analysis.
@@ -125,7 +127,7 @@ The last column maps each type to the toolkit or library to use.
 | [Choropleth map](https://datavizproject.com/data-type/choropleth-map-2/) | Regions shaded by one statistic, such as density or unemployment. | 15, including a Commonwealth heat map, a Global Peace Index map, and an NYT unemployment map | `recipes.zones_map` or `recipes.zones_map_geo` |
 | [Bubble map](https://datavizproject.com/data-type/bubble-map-chart/) | Circles at locations, sized by value. | 14 | GeoPandas plus Matplotlib scatter |
 | [Dot density map](https://datavizproject.com/data-type/dot-density-map/) | Each dot is one instance or a fixed quantity. Clusters show concentration. | 7 | GeoPandas plus Matplotlib scatter |
-| [Pin map](https://datavizproject.com/data-type/pin-map/) | Labeled markers at points of interest. Icon size, color, or type adds values or groups. | 7 | Folium or Kepler.gl |
+| [Pin map](https://datavizproject.com/data-type/pin-map/) | Labeled markers at points of interest. Icon size, color, or type adds values or groups. | 7 | Folium or Kepler.gl for interactive maps, or the [site maps](#site-maps) rules for static pages and slides |
 | [Bar chart on a map](https://datavizproject.com/data-type/map-bar-chart/) | A bar at each location, with height showing the value. | 8 | Matplotlib inset axes, or pydeck for 3D columns |
 | [Pie chart on a map](https://datavizproject.com/data-type/pie-chart-map/) | A part-to-whole breakdown at each location. | 4 | Matplotlib inset axes |
 | [Cartogram](https://datavizproject.com/data-type/cartogram/) | Region area is distorted so it encodes a value, such as population. | 13 | Plotly or a dedicated cartogram package |
@@ -144,4 +146,60 @@ How to apply these:
 3. Build it with the listed tool. Then apply the one-accent rule from the design workflow, so the hero region or point is the only colored mark.
 4. For NTIA work, a choropleth, a bubble map, or a zone map with a threshold contour covers most cases. Avoid the cartogram unless the audience already knows the distortion, because it hides the real geography.
 
-The build-it column is a suggestion, not a tested recipe. Only `zones_map`, `zones_map_geo`, and `coverage_heatmap` are tested in this toolkit.
+The build-it column is a suggestion, not a tested recipe. Only `zones_map`, `zones_map_geo`, and `coverage_heatmap` are tested in this toolkit, on synthetic data. The site-map rules below come from building real site maps for a federal site list, not from the toolkit scripts.
+
+## Site maps
+
+Use this section when the data is a list of sites (points) that differ by type, owner, or status, such as earth stations by service and agency.
+
+### Pick a layout
+
+| Layout | Use when | Rules |
+| --- | --- | --- |
+| One map, three encodings | The audience needs the whole picture at once. | Shape is one category (such as service), color is another (such as agency), and a ring is status (such as permanent). Don't add a fourth encoding. Give a site with several services one marker per service, side by side. |
+| Small multiples by category | The message is how categories differ across the map. | One map per category. Color only that panel's sites, and draw every other site as a small gray dot for context. Use the same extent and scale in every panel. Add a count bar or table beside the maps. |
+| Tile grid | State-level counts or status matter more than exact location. | One equal square per state. Shade by count. If every state has exactly one site, shade by status instead, because one flat color says nothing. |
+| Focus map with callouts | One group is the story, such as the permanent sites. | Label each site with its name, owner, and one key specification. |
+| Numbered reference map plus table | People will look sites up, such as on a backup slide or a coordination call. | Number sites west to east, and give sites within about 40 km one number. Repeat the numbers in a table that carries the attributes. |
+
+For a leadership briefing, lead with the small multiples or the focus map, and put the numbered map in the backup slides.
+
+### Build rules
+
+1. **Read the source file in code.** Don't copy rows by hand. Treat a row that has a name but no coordinates as a continuation of the row above, merge duplicate sites, and normalize agency names. List every merge, skipped row, and corrected spelling in the speaker notes.
+2. **Project with Albers and use insets.** Use an equal-area projection for the contiguous U.S. Draw Alaska, Hawaii, and Guam as framed insets in the lower left, each with its own local projection and its true aspect ratio. Leave out an inset that has no site. Tune each inset's extent by rendering it.
+3. **Use a light basemap.** Build it from the `us-atlas` states and `world-atlas` countries: light gray land, white state borders, a lighter fill for Canada and Mexico, and lakes as holes. Simplify the polygons to the output resolution so the file stays small.
+4. **Encode with shape and color together.** Use a different shape for each service (circle, triangle, diamond) and a fixed color for each agency. Check that the shapes stay distinct at 0.13 in. Direct labels and shapes carry the meaning, so the map still reads in grayscale.
+5. **Spread overlapping markers lightly.** Run a short repulsion pass (padding about 0.025 in) that pulls each marker back toward its true position. Say in the notes that markers in tight clusters are spread, and that locations are approximate.
+6. **Place labels, then look.** Name places, not codes. Put each label beside its marker with at least 0.2 in of clearance. Draw a leader line only when the label sits more than about 0.4 in away. Group a crowded cluster under one label, such as "10 Navy sites, Southern California and Arizona". Keep labels out from under the legend card. Assert in code that every site has a label, render the slide, and fix collisions.
+7. **List only what exists.** The legend shows only the services and agencies that appear in the data, with counts. Drop empty categories instead of showing zero rows, and note in the speaker notes that a category disappeared.
+8. **Write headlines from the data.** Compute the counts in code and assert each claim before you write the title. For example, assert that two agencies hold six of nine sites and that they lead the third agency. A changed list then fails the build instead of leaving a stale headline. Keep a title to about 40 characters, or it wraps into the template's marking.
+9. **Diff before you rebuild.** When a new version of a list arrives, compare it with the previous version and report what was added, removed, and changed, by agency and service. If a large share of the rows disappeared, say so at the top of your reply and ask whether that is intended.
+10. **Keep PowerPoint maps native.** Build the basemap from freeform shapes (`build_freeform` in `python-pptx`) and group it. Use native shapes for markers, labels, and legends, and native tables for lookups. Don't use pictures. Add alt text to the basemap group, and check that no shape sits off the slide.
+11. **Show location at public precision.** Show federal sites only at the precision public sources already show, mark the figure DRAFT//PRE-DECISIONAL for NTIA work (see `slide-design`), and say "Locations approximate" in the source line.
+
+### Projection and inset routing
+
+```python
+from pyproj import Proj
+
+ALBERS = Proj(proj="aea", lat_1=29.5, lat_2=45.5, lat_0=37.5, lon_0=-96, datum="WGS84")
+
+def local_albers(lat0, lon0):   # inset projection centered on the place
+    return Proj(proj="aea", lat_1=lat0 - 3, lat_2=lat0 + 3, lat_0=lat0, lon_0=lon0, datum="WGS84")
+
+# box = [x, y, width, height] as fractions of the map frame, from the lower left
+INSETS = {
+    "AK": dict(box=[0.00, 0, 0.17, 0.235], proj=Proj(proj="aea", lat_1=55, lat_2=65, lat_0=50, lon_0=-154, datum="WGS84")),
+    "HI": dict(box=[0.18, 0, 0.16, 0.17],  proj=local_albers(21.45, -157.97)),
+    "GU": dict(box=[0.35, 0, 0.075, 0.17], proj=local_albers(13.45, 144.78)),
+}
+
+def region_of(lat, lon):
+    if lat > 50 and lon < -129: return "AK"
+    if lon < -150 and lat < 30: return "HI"
+    if lon > 100: return "GU"
+    return "MAIN"
+```
+
+Project each site with the projection for its region, then convert the projected x and y to a fraction of the frame: the main map uses the frame's projected extent, and an inset uses its own extent and `box`. This router doesn't handle the Aleutians west of 180° or other territories, so add a region when a site needs one.
