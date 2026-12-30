@@ -13,12 +13,18 @@ For each cited sentence, every number in the sentence must appear in the cited l
 Numbers that don't are flagged as NUMBER_NOT_IN_LINES. A derived number (for example
 a difference you computed) is fine if the sentence says so; mark it with "(derived)"
 to suppress the flag.
+Comments don't support a number. A number found only in a comment is flagged as
+NUMBER_ONLY_IN_COMMENT. If the sentence reports what a comment says, mark it "(comment)".
 Exit status is 1 if any problem is found.
 """
 import argparse
 import os
 import re
 import sys
+
+sys.dont_write_bytecode = True
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from trace_matlab import split_lines  # noqa: E402
 
 URL = re.compile(r"https://github\.com/[^/\s]+/([^/\s]+)/blob/[^/\s]+/([^#\s)]+\.m)#L(\d+)(?:-L(\d+))?")
 INLINE = re.compile(r"`?((?:[\w.-]+/)*[\w.-]+\.m):(\d+(?:\s*[-,]\s*\d+)*)`?")
@@ -86,6 +92,23 @@ def norm(n):
     return n.replace(",", "").replace("−", "-").lstrip("+")
 
 
+
+def numbers_in(texts):
+    found = {norm(x) for t in texts for x in NUM.findall(t)}
+    return found | {x.lstrip("-") for x in found}
+
+
+def supports(n, found):
+    v = norm(n)
+    if v in found or v.lstrip("-") in found:
+        return True
+    try:
+        fv = float(v)
+    except ValueError:
+        return False
+    return any(abs(fv - float(s)) < 1e-9 for s in found if re.fullmatch(r"-?\d+(\.\d+)?", s))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("draft")
@@ -126,31 +149,29 @@ def main():
                     problems += 1
                     continue
                 if f not in cache:
-                    cache[f] = open(f, encoding="utf-8", errors="replace").read().splitlines()
+                    cache[f] = split_lines(open(f, encoding="utf-8", errors="replace").read().splitlines())
                 code = cache[f]
                 if l1 < 1 or l2 > len(code):
                     print(f"BAD_LINE      line {ln_no}: {path}:{l1}-{l2} (file has {len(code)} lines)")
                     problems += 1
                     continue
-                src.append("\n".join(code[max(0, l1 - 1 - a.context):l2 + a.context]))
+                src.append(code[max(0, l1 - 1 - a.context):l2 + a.context])
             if not src or "(derived)" in sent:
                 continue
             text = URL.sub("", INLINE.sub("", FOOT_REF.sub("", sent)))
             for pat in STRIP:
                 text = pat.sub(" ", text)
-            src_nums = {norm(x) for s in src for x in NUM.findall(s)}
-            src_nums |= {x.lstrip("-") for x in src_nums}
+            src_nums = numbers_in(c for part in src for c, _ in part)
+            comment_nums = numbers_in(c for part in src for _, c in part)
             for n in NUM.findall(text):
-                v = norm(n)
-                if v in src_nums or v.lstrip("-") in src_nums:
+                if supports(n, src_nums):
                     continue
-                try:
-                    fv = float(v)
-                    if any(abs(fv - float(s)) < 1e-9 for s in src_nums if re.fullmatch(r"-?\d+(\.\d+)?", s)):
+                if supports(n, comment_nums):
+                    if "(comment)" in sent:
                         continue
-                except ValueError:
-                    pass
-                print(f"NUMBER_NOT_IN_LINES  line {ln_no}: '{n}' not in cited code | {sent.strip()[:110]}")
+                    print(f"NUMBER_ONLY_IN_COMMENT  line {ln_no}: '{n}' is in a comment, not the code | {sent.strip()[:110]}")
+                else:
+                    print(f"NUMBER_NOT_IN_LINES  line {ln_no}: '{n}' not in cited code | {sent.strip()[:110]}")
                 problems += 1
     print(f"checked {checked} cited sentences, {problems} problem(s)")
     return 1 if problems else 0

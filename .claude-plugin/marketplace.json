@@ -1,0 +1,335 @@
+{
+  "name": "nicklasorte-skills",
+  "owner": {
+    "name": "nicklasorte"
+  },
+  "metadata": {
+    "description": "Agent skills for spectrum engineering, MATLAB, technical writing, and review."
+  },
+  "plugins": [
+    {
+      "name": "ambition-upgrade",
+      "description": "Upgrades substantive work requests (analysis, briefings, memos, decks, code) for altitude, depth, and range, runs the in-scope upgrade, and offers bigger rungs. Use automatically on such requests, or when asked to raise the bar or run /ambitious.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ambition-upgrade"
+      ]
+    },
+    {
+      "name": "book-to-framework",
+      "description": "Turns a nonfiction book PDF (business, communication, psychology, leadership, strategy, self-improvement) into a reusable, project-agnostic framework skill. Produces a verified example catalog with page references, a research-findings table, a working toolkit (canvas, diagnostic grid, decision guide, checklist, validation test), and a packaged .skill file. Use this whenever the user uploads a book and asks to \"make a framework,\" \"make a skill from this book,\" \"do what you did for Made to Stick,\" \"outline every story and principle,\" or wants to apply a book's ideas to their work, even if they don't say \"skill.\" Do not use to apply an existing framework skill to a task; use that skill directly.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/book-to-framework"
+      ]
+    },
+    {
+      "name": "comment-resolution",
+      "description": "Resolve NTIA working-paper agency comments from an Excel matrix against a line-numbered report PDF, preserving source comments and producing evidence-grounded, report-ready resolutions.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/comment-resolution"
+      ]
+    },
+    {
+      "name": "dataviz-resources",
+      "description": "Build polished one-page data visualizations in Python and find libraries and mapping tools. Use for charts, CDFs, coverage heat maps, zone maps, site and facility maps, and library picks.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/dataviz-resources"
+      ]
+    },
+    {
+      "name": "dilemma-story-styles",
+      "description": "Turns a verified story card or sourced historical story into a spoken and written passage in the structure Robert Greene, Ryan Holiday, or Malcolm Gladwell uses.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/dilemma-story-styles"
+      ]
+    },
+    {
+      "name": "good-strategy-filter",
+      "description": "Runs any strategy, plan, memo, briefing, filing position, program, or decision through Richard Rumelt's Good Strategy/Bad Strategy as a filter. It tests for the kernel (diagnosis, guiding policy, coherent action), flags the four marks of bad strategy (fluff, failure to face the challenge, goals mistaken for strategy, bad strategic objectives), applies the sources of power, scores the result, and rewrites it into a kernel. Use whenever the user says \"run this through Good Strategy Bad Strategy,\" \"Rumelt this,\" \"is this a strategy,\" \"what's the kernel,\" \"is this bad strategy,\" \"strategy filter,\" or asks whether a plan, vision, goal list, national or agency strategy, or set of priorities is a real strategy, even if the book isn't named.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/good-strategy-filter"
+      ]
+    },
+    {
+      "name": "google-developer-writing-style",
+      "description": "Write, edit, or review technical writing to match the Google developer documentation style guide (developers.google.com/style). Use to apply Google style, or to clean up, tighten, copyedit, or style-check technical docs, READMEs, how-tos, procedures, API docs, runbooks, briefing papers, policy drafts, or tech memos, even if Google isn't named but the user wants consistent, clear technical prose. Applies alongside other writing skills; where ntia-filing or ntia-talking-deck sets a conflicting convention, that skill governs. Never changes technical or regulatory meaning.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/google-developer-writing-style"
+      ]
+    },
+    {
+      "name": "loop-graph-workflow",
+      "description": "Run substantive work as a checked loop and a staged pipeline with one final approval gate, then propose skill improvements afterward. Use for multi-step analysis, briefings, and code.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/loop-graph-workflow"
+      ]
+    },
+    {
+      "name": "mac-matlab-runner",
+      "description": "Use when running MATLAB tests, simulations, or long jobs on the user's Mac through the remote device tools: batch and poll, avoid timeouts and hangs, and leave other sessions' jobs alone.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/mac-matlab-runner"
+      ]
+    },
+    {
+      "name": "made-to-stick-briefing",
+      "description": "Turns technical analysis into briefings non-experts understand, remember, and act on, using the Heath brothers' Made to Stick principles (SUCCESs). Use this whenever the user says \"run [topic] through Made to Stick,\" \"make this stick,\" \"make this less technical,\" \"Dan Heath would…,\" or asks to rework slides or talking points for executives, leadership, decision-makers, or any non-technical audience. Also use it for critiques of an existing deck's clarity or memorability, for turning big numbers into relatable comparisons, or for planning a story-driven briefing, even if the book isn't named. To build the NTIA-template PowerPoint itself, use ntia-talking-deck. For shaping a personal story, use storyworthy-talks.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/made-to-stick-briefing"
+      ]
+    },
+    {
+      "name": "matlab",
+      "description": "Single entry point for the MATLAB skills in this collection. Picks and loads the right ones for the task. Use when the user runs /matlab, or when a MATLAB request could fit more than one skill.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/matlab"
+      ]
+    },
+    {
+      "name": "matlab-argument-checks",
+      "description": "Adds input and output checks to MATLAB functions with arguments blocks, without changing valid results. Use when asked to validate, harden, or error-check a function, or when bad inputs give NaN or a pause.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/matlab-argument-checks"
+      ]
+    },
+    {
+      "name": "matlab-builtin-first",
+      "description": "Use for every request that produces or changes MATLAB code, even when the word MATLAB isn't used — \"write a function,\" \"read this file,\" \"convert this,\" \"plot,\" \"loop over,\" \"make a KML,\" \"fix this .m file,\" \"why does this error,\" or any task in spectrum, geospatial, Census, or Monte Carlo pipelines. Finds the built-in MATLAB or toolbox function for each step, verifies it in the live MATLAB session, and lints and runs the code before delivery, instead of writing the logic from scratch. For tracing an entry point into a methodology report, use matlab2paper.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/matlab-builtin-first"
+      ]
+    },
+    {
+      "name": "matlab-code-comments",
+      "description": "Use to add, improve, or audit comments and help text in MATLAB code without changing what it does. For \"comment this code,\" \"add help text,\" or to get code ready for matlab-code-to-report.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/matlab-code-comments"
+      ]
+    },
+    {
+      "name": "matlab-code-to-report",
+      "description": "Use when the user shares a MATLAB entry point (an init_*, wrapper, or run script) and wants to know what the code analyzes, a methodology report written from it, or a draft report checked against it. Traces every called function and saved-file handoff across the repos it uses, separates the configured calculation from inactive branches and cached results, extracts equations, parameters, randomized variables, algorithms, and inputs with file and line citations, then writes report-ready text, or lists the gaps between a draft report and the code and drafts the text to fill them. Use it even when the user only says \"what does this sim do,\" \"write up this analysis,\" \"document this code for the report,\" or \"what's missing from my paper.\" Not for routine syntax help or code repair; use matlab-builtin-first for those.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/matlab-code-to-report"
+      ]
+    },
+    {
+      "name": "matlab-results-compare",
+      "description": "Compares MATLAB results from old and new code, two Rev folders, or two methods; freezes a baseline, sizes every difference, and isolates the cause. Use for \"did the results change\" or \"compare these two methods.\"",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/matlab-results-compare"
+      ]
+    },
+    {
+      "name": "matlab-results-to-paper",
+      "description": "Builds or updates a working paper's tables, figures, and numbers from MATLAB result files, and flags any number that no longer matches. Use to write up results, or after a rerun changes them.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/matlab-results-to-paper"
+      ]
+    },
+    {
+      "name": "matlab2paper",
+      "description": "Turn MATLAB spectrum studies into reproducible technical papers. Use for matlab2paper tasks with source-grounded review and drafting.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/matlab2paper"
+      ]
+    },
+    {
+      "name": "ntia-filing",
+      "description": "Rewrite, expand, reorganize, review, or assemble NTIA filings to the FCC on spectrum matters under spectrum-related CFR parts: comments, reply comments, comments on waiver petitions, petitions for reconsideration or stay, letters to the Chairman or Commissioners, ex parte notices, and proposed rule text. Use to draft or fix a filing, put text in NTIA's voice, respond to an FCC NPRM or waiver request, or write to the Commission. Do not use for internal policy briefs, decision memos, or regulation summaries; use ntia-policy. This skill does not submit filings or confer clearance.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ntia-filing"
+      ]
+    },
+    {
+      "name": "ntia-meeting",
+      "description": "Coordinate an NTIA meeting package across source-grounded minutes, decisions, actions, unresolved issues, and study handoffs. Use for a reusable meeting-to-study package or reconciliation across meetings; ordinary minutes use spectrum-meeting-records.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ntia-meeting"
+      ]
+    },
+    {
+      "name": "ntia-policy",
+      "description": "Draft NTIA policy briefs and decision memos, summarize dense public regulations (FCC items, Federal Register notices, CFR parts, NTIA Manual chapters), and review rule sets for outdated, duplicative, or conflicting provisions. Use to summarize a rule or notice, brief or draft a memo on a regulatory issue, check whether a rule is still needed, or run a retrospective review of an NTIA part such as 47 CFR Part 300, 301, or 302. Public and cleared material only. Do not use for filings or letters to the FCC; use ntia-filing.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ntia-policy"
+      ]
+    },
+    {
+      "name": "ntia-quality-gate",
+      "description": "Assess an NTIA artifact against explicit evidence, technical, policy, attribution, and presentation checks, returning a fail-closed advisory readiness record. Use for an explicit quality gate or readiness assessment, not routine editing or official clearance.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ntia-quality-gate"
+      ]
+    },
+    {
+      "name": "ntia-review",
+      "description": "Coordinate an evidence-traceable NTIA review across technical studies, policy text, and comment dispositions, with one issue register and explicit review coverage. Use for a review package or multi-document review; route isolated edits to the existing specialist skills.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ntia-review"
+      ]
+    },
+    {
+      "name": "ntia-talking-deck",
+      "description": "Turns the user's document, notes, or thoughts into a short NTIA-template PowerPoint (.pptx) talking deck for non-technical audiences, with native charts, minimal text, and the NTIA brand and style guide applied. Use when the user asks for a deck, slides, a briefing deck, or talking slides for NTIA leadership or political appointees, or asks to turn a memo or analysis into slides. Do not use to critique a deck's message without building one (use made-to-stick-briefing) or for decks outside NTIA.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ntia-talking-deck"
+      ]
+    },
+    {
+      "name": "oxford-tutorial-lessons",
+      "description": "Formats technical lessons as Oxford-style tutorials: one weekly question, a short paper plus MATLAB code, and a Socratic review. Use when writing, planning, or reformatting any lesson, weekly question, tutorial paper, or mentor guide in a training series, or when the user asks for next week's lesson. Do not use for general MATLAB coding help; use matlab-builtin-first.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/oxford-tutorial-lessons"
+      ]
+    },
+    {
+      "name": "plan-to-code",
+      "description": "Use to take MATLAB work from idea to pushed code: write a plan .md, red team and fix it, push it, build with built-ins, red team the code, then vectorize. Also use to resume at any stage.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/plan-to-code"
+      ]
+    },
+    {
+      "name": "public-repo-release",
+      "description": "Use before any push to a public GitHub repo, or when moving a private repo's pin to new public code: runs the privacy scan, tests, push, and pin update in order.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/public-repo-release"
+      ]
+    },
+    {
+      "name": "red-team-review",
+      "description": "Runs an independent red team review of code, a repo, an analysis, a brief, or a filing; runs the code, refutes its own findings, tracks prior findings, and commits the review .md to a new branch in a repo.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/red-team-review"
+      ]
+    },
+    {
+      "name": "senior-meeting-frame",
+      "description": "Builds a one-slide, one-pager, read-ahead, or spoken meeting opener using the senior meeting frame. Use for pre-briefs, decision meetings, or \"how do I open this meeting.\"",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/senior-meeting-frame"
+      ]
+    },
+    {
+      "name": "skill-router",
+      "description": "Coordinate multiple installed NTIA and spectrum skills using one primary task owner, conditional handoffs, shared evidence, and no duplicate work. Use for cross-skill workflows, not isolated tasks.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/skill-router"
+      ]
+    },
+    {
+      "name": "slide-design",
+      "description": "Visual design and data visualization rules for every slide, deck, read-ahead, chart, map, table, dashboard, and figure the user makes, presented or read, in decks, reports, memos, or docs. Always uses the NTIA template and brand and marks everything DRAFT//PRE-DECISIONAL. Covers ghost decks, layout, NTIA color, number consistency, a chart-type catalog, annotation, uncertainty, maps, tables, decluttering, honest scales, Section 508, and turning technical results (dB, CDFs, coverage maps, Monte Carlo output) into visuals non-technical leaders get at a glance. Use it whenever you build or revise slides, a deck, a read-ahead, a chart, plot, figure, map, table, tracker, or diagram, or when the user asks to make a visual clearer or better, even if the user doesn't mention design. Load it with dataviz for any chart; where they conflict, this skill wins. Works alongside ntia-talking-deck (template mechanics), made-to-stick-briefing (message), and matlab-builtin-first (plot code).",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/slide-design"
+      ]
+    },
+    {
+      "name": "ste100-writing",
+      "description": "Write, rewrite, or audit technical text in ASD-STE100 Simplified Technical English (Issue 9). Use when the user asks for STE, ASD-STE100, controlled language, or procedures that can't be misread.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ste100-writing"
+      ]
+    },
+    {
+      "name": "stickman-history-explainer",
+      "description": "Produces a complete production package for a 2D stickman historical explainer video (YouTube, TikTok, Reels, Shorts): a timed voiceover script with a hook, a locked character sheet, scene-by-scene AI image prompts, text-to-speech-ready narration, music notes, and image-to-video motion prompts matched to each narration line. Use whenever the user wants a stickman video, an AI history video workflow, a stick figure animation, a viral history explainer, a faceless history channel script, or image prompts for Leonardo, Dreamina, Google Flow, Midjourney, or similar tools, even if they don't say \"skill\" or name a format. Not for sitcoms or fictional comedy episodes.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/stickman-history-explainer"
+      ]
+    },
+    {
+      "name": "storyworthy-talks",
+      "description": "Shapes a true personal story for a talk, presentation, briefing, keynote, toast, or interview using Matthew Dicks's Storyworthy method (five-second moment, opposite beginning, Elephant and stakes, cinema of the mind, but and therefore). Use whenever the user wants a story for a talk, asks to \"make this storyworthy,\" mentions Storyworthy or Matthew Dicks, needs an opener or closing story, wants to find a story to illustrate a point, or wants to rehearse or tighten a story they'll tell aloud, even if the book isn't named. Use only for the speaker's own true stories; not for stories taken from books.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/storyworthy-talks"
+      ]
+    },
+    {
+      "name": "study-run-workbook",
+      "description": "Sets up a MATLAB study that runs from one Excel workbook and one init script, with every cell checked before the run. Use to start a new study, add or change inputs, or package a run for someone else.",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/study-run-workbook"
+      ]
+    },
+    {
+      "name": "timed-queue-runner",
+      "description": "Use to set up or run a long task as small timed rounds in one chat, with a repo queue, one step per round, a stop rule, and results held for review. For \"keep going for an hour\" or \"run this all week.\"",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/timed-queue-runner"
+      ]
+    }
+  ]
+}

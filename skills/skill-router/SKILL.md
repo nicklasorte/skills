@@ -36,6 +36,16 @@ Identify the user's decision or deliverable, available sources, authorized actio
 | Multi-step work that needs per-step checks and one approval gate | loop-graph-workflow | The specialist that owns each step's deliverable |
 | Open a meeting with a senior decision-maker | senior-meeting-frame | ntia-talking-deck and slide-design only for a one-slide version |
 | Polished one-page chart or figure built in Python | dataviz-resources | slide-design for NTIA style and honesty rules; slide-design wins on conflicts |
+| MATLAB request that could fit several skills | matlab | The skills it picks; it only chooses and does no work itself |
+| MATLAB work from idea to pushed code | plan-to-code | red-team-review, matlab-builtin-first, public-repo-release at their stages |
+| Comments or help text with no code change | matlab-code-comments | google-developer-writing-style, or ste100-writing when requested |
+| Input and output checks on a function | matlab-argument-checks | matlab-builtin-first |
+| Study inputs in one workbook and one run script | study-run-workbook | matlab-builtin-first |
+| Compare results from two versions or methods | matlab-results-compare | mac-matlab-runner for long runs |
+| Paper numbers built from or checked against result files | matlab-results-to-paper | matlab-code-to-report for the method section |
+| Push to a public repo | public-repo-release | red-team-review when requested |
+| Test a strategy or plan | good-strategy-filter | None |
+| Personal story for a talk | storyworthy-talks | dilemma-story-styles for a historical story instead |
 
 ## Ownership and precedence
 

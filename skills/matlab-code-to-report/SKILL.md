@@ -30,6 +30,8 @@ Clone into the workspace. Record the entry repo, branch, and full commit SHA (`g
 
 Read the entry repo's `README.md` and any `CLAUDE.md` or implementation report; they often list required repos and explain intent. In gap mode, read the whole draft now (see `references/gap-analysis.md`, step 1).
 
+If the user wants the code commented and a report from it, run `matlab-code-comments` first, commit the comments if the user approves, and trace that commit. New comment lines move the line numbers, so don't mix citations from before and after a comment commit.
+
 ### 2. Get the dependencies
 
 Clone what the analysis needs, not every repo:
@@ -88,6 +90,7 @@ Classify every dependency in one of five terms, and use them in the evidence map
 
 Then work through the rest of `trace.md`:
 
+- **Tagged comments.** The `matlab-code-comments` skill marks report facts with tags such as `EQ:` and `ASSUMPTION:`. The trace lists each one with the code line it describes. Use them as described in step 5. Most code has none, so an empty list doesn't mean that there's nothing to report.
 - **Data handoffs through saved files.** A producer saves a file and a consumer loads it. Follow these like calls; they are often the only link between the entry and the stage that does the work.
 - **Cache checks.** Each guards a calculation a saved file can replace (step 4).
 - **`load()` without variable names** and **dynamic calls** (`feval`, `str2func`, non-literal file names). Static analysis can't see what these bring in. Resolve them by reading the code, or record them as limits.
@@ -109,9 +112,21 @@ When the static branch resolution is uncertain and the user has a small case to 
 
 Read each in-scope analytic function. `references/fact-checklist.md` lists what to extract from each category of function, the grep patterns that find it, and the boilerplate families to skip.
 
-Record every fact as one row: what it is, its value or form, its units, its provenance (hardcoded, default, override, file input, derived), and `repo/file.m:line`. The `constants` block in `trace.json` is a starting point, not the answer; parameters also arrive through table columns and `.mat` files. Check values set in two places for agreement.
+Record every fact as one row: what it is, its value or form, its units, its provenance (hardcoded, default, override, file input, derived), and `repo/file.m:line`. The `constants` block in `trace.json` holds fixed numbers, text, and flags with their end-of-line comments. It is a starting point, not the answer; parameters also arrive through table columns and `.mat` files. Check values set in two places for agreement.
 
 Verify every equation you'll put in the report, not only every number. When an equation simplifies a physical constant, check the arithmetic: a hardcoded noise constant can differ from the exact value by a tenth of a dB. Report that kind of difference as a finding; don't silently correct it. When a small check settles a question about behavior, such as whether two random draws are independent, run it in MATLAB and report it as a check performed, not as validation of the model.
+
+Use each tagged comment as a lead. Confirm it in the code line, then cite the code line, not the comment:
+
+| Tag | Where the confirmed fact goes |
+| --- | --- |
+| `EQ:`, `RANDOM:`, `OUTPUT:` | The method section it belongs to |
+| `ASSUMPTION:` | The assumptions and limits for that section |
+| `SOURCE:` | References, after you check the source itself |
+| `BRANCH:`, `CACHE:` | The step 4 review of active settings and saved results |
+| `CHECK:`, `TODO:` | Open items, unless you resolve them. Never the report body |
+
+Include a tag from an inactive branch only in the evidence map, marked inactive.
 
 Record conflicts among code, comments, documentation, and the draft. Comments drift: a comment can state one EIRP while the code sets another. Report the code value; don't resolve a conflict by choosing the conclusion you prefer.
 
@@ -137,7 +152,7 @@ If a Google developer documentation style skill is available, load it before dra
 python3 scripts/check_citations.py draft.md --repos repos
 ```
 
-The script checks that every cited file and line exists, and that every number in a cited sentence appears in the cited lines. Mark a number you derived, such as an exceedance percentage computed from a percentile, with "(derived)". Fix or remove every other flagged sentence. Then reread each Mismatch and Unsupported row against both the draft and the code one last time; a wrong mismatch claim costs more than a missed gap.
+The script checks that every cited file and line exists, and that every number in a cited sentence appears in the cited lines. A comment doesn't support a number: the script flags a number that appears only in a comment as `NUMBER_ONLY_IN_COMMENT`. Cite the code line that sets the value, or list the number as an open item. When the sentence reports what a comment says, such as a comment-versus-code conflict, mark it "(comment)". Mark a number you derived, such as an exceedance percentage computed from a percentile, with "(derived)". Fix or remove every other flagged sentence. Then reread each Mismatch and Unsupported row against both the draft and the code one last time; a wrong mismatch claim costs more than a missed gap.
 
 ### 8. Deliver
 
@@ -146,5 +161,7 @@ Produce the complete draft, then show the user the gap table or the section list
 Use the format the user asks for. Without one: markings follow the source. If the draft or the entry carries handling markings, reproduce them and don't publish the report anywhere beyond the user's own files. Without markings, ask which apply.
 
 Don't edit repos, source documents, or the user's draft unless asked; gap-mode edits are recommendations until the user accepts them. Keep to the requested analysis rather than a repo-wide audit.
+
+List the facts you had to work out because the code doesn't state them, such as units, column meanings, sources, and what an output represents. Give the file and line, the fact, and the evidence for each. Offer to add them with `matlab-code-comments`, and wait for the user's approval.
 
 Reply with the file, the count of facts, gaps, and mismatches, and the open questions. Include the Mermaid call graph as an appendix for engineers, not for decision-makers.

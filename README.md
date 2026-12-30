@@ -27,8 +27,23 @@ Portable, independent AI-agent skills for spectrum engineering, regulatory writi
 | [Senior Meeting Frame](skills/senior-meeting-frame/SKILL.md) | One-slide, one-pager, read-ahead, or spoken opener for senior decision meetings |
 | [Dataviz Resources](skills/dataviz-resources/SKILL.md) | Polished one-page Python data visualizations, site and facility maps, plus library and mapping picks |
 | [MATLAB Code to Report](skills/matlab-code-to-report/SKILL.md) | Trace a MATLAB entry point across repos into a cited methodology report, or check a draft report against the code |
+| [MATLAB Skill Picker](skills/matlab/SKILL.md) | Pick and load the right MATLAB skills for a request |
+| [Plan to Code](skills/plan-to-code/SKILL.md) | Take MATLAB work from a plan to reviewed, tested, and pushed code |
+| [MATLAB Code Comments](skills/matlab-code-comments/SKILL.md) | Add comments and help text, and prove that no code changed |
+| [MATLAB Argument Checks](skills/matlab-argument-checks/SKILL.md) | Add input and output checks without changing valid results |
+| [Study Run Workbook](skills/study-run-workbook/SKILL.md) | Run a MATLAB study from one checked Excel workbook and one script |
+| [Mac MATLAB Runner](skills/mac-matlab-runner/SKILL.md) | Run MATLAB tests and long jobs on a linked Mac |
+| [MATLAB Results Compare](skills/matlab-results-compare/SKILL.md) | Compare results from two versions or methods, and find the cause of each difference |
+| [MATLAB Results to Paper](skills/matlab-results-to-paper/SKILL.md) | Build a paper from result files, and flag numbers that no longer match |
+| [Public Repo Release](skills/public-repo-release/SKILL.md) | Scan, test, and push to a public repo |
+| [Timed Queue Runner](skills/timed-queue-runner/SKILL.md) | Run a long task as small, checked, timed rounds |
+| [Good Strategy Filter](skills/good-strategy-filter/SKILL.md) | Test a strategy or plan against Rumelt's kernel |
+| [Book to Framework](skills/book-to-framework/SKILL.md) | Turn a nonfiction book PDF into a reusable framework skill |
+| [Storyworthy Talks](skills/storyworthy-talks/SKILL.md) | Shape a true personal story for a talk |
+| [Dilemma Story Styles](skills/dilemma-story-styles/SKILL.md) | Tell a sourced historical story in one of three structures |
+| [Stickman History Explainer](skills/stickman-history-explainer/SKILL.md) | Plan a stick-figure history video: script, prompts, and narration |
 
-The catalog contains **21 skills**: 20 specialists and one router. Install only the specialists relevant to your work.
+The catalog contains **36 skills**: 34 specialists, one router for all skills, and one picker for MATLAB skills. Install only the specialists relevant to your work.
 
 ## Structure
 
@@ -63,6 +78,11 @@ A skill's handoff instruction is **not an executable call**. The Copilot agent m
 | Multi-step work that needs checks at each step and one approval gate | Loop and Graph Workflow | The specialist that owns each step's deliverable |
 | Opener for a senior decision meeting | Senior Meeting Frame | NTIA Talking Deck and Slide Design for a one-slide version |
 | Polished one-page chart or figure in Python | Dataviz Resources | Slide Design for NTIA style and honesty rules; it wins on conflicts |
+| MATLAB request that could fit several skills | MATLAB Skill Picker | The skills it picks |
+| MATLAB work from idea to pushed code | Plan to Code | Red Team Review, MATLAB Built-in First, Public Repo Release |
+| Comments or help text, with no code change | MATLAB Code Comments | Google Developer Writing Style or STE100 Writing |
+| Old and new results compared | MATLAB Results Compare | Mac MATLAB Runner for long runs |
+| Paper numbers built from or checked against result files | MATLAB Results to Paper | MATLAB Code to Report for the method section |
 
 **Ownership:** the skill producing the requested artifact owns the workflow. Specialist contributions return to that owner; specialists do not recursively dispatch each other. Preserve source versions, decision status, and unresolved issues across handoffs.
 
@@ -80,6 +100,41 @@ A skill's handoff instruction is **not an executable call**. The Copilot agent m
 6. Open Copilot Chat in Agent mode and try: **“Use the skill-router to review this technical report, use MATLAB2Paper only if code-to-report traceability is needed, and return one consolidated issue register.”**
 
 Project instructions must be discoverable by the coworker's Copilot environment. Simply cloning this skills repository does not install its instructions into another project. Confirm actual skill loading and results; behavior varies by product/version.
+
+## Install in Claude
+
+Skills need **Code execution and file creation** turned on in Claude's settings. Skill names and menus can differ by plan and app version.
+
+### Web and desktop
+
+1. Open the Plugins page at [claude.ai/plugins](https://claude.ai/plugins).
+2. Select **Add**, and then select **Add marketplace**.
+3. Enter `nicklasorte/skills`.
+4. Add the skills that you want. Each skill is a separate plugin.
+
+If **Add marketplace** isn't available, install one skill at a time. Download this repository, zip one folder from `skills/`, and then select **Add** > **Upload plugin**.
+
+### Mobile
+
+Skills belong to your Claude account. Add them on web or desktop, and then use them in the mobile app with the same account. In a chat, select **+** to see the skills that are turned on, or describe the task.
+
+### Claude Code
+
+```text
+/plugin marketplace add nicklasorte/skills
+/plugin install matlab@nicklasorte-skills
+```
+
+### What each app needs
+
+Most skills are instructions and work in every app. The following skills need something else to finish their work:
+
+| Skill | Needs |
+| --- | --- |
+| Mac MATLAB Runner | A Mac with MATLAB, linked through the Claude desktop app |
+| Skills that run or check MATLAB code | A MATLAB session that Claude can reach. Without one, treat the code as not run |
+| Public Repo Release, Plan to Code | Access to the GitHub repo |
+| NTIA Talking Deck | The PowerPoint template, supplied separately |
 
 ## Install in GitHub Copilot (VS Code)
 
@@ -170,7 +225,7 @@ After installation, try these with fictional or approved public inputs:
 
 ## Contributing
 
-Add `skills/<kebab-case-name>/SKILL.md`, keep its dependencies documented, and update this catalog. Check instructions, links, and sample artifacts. Do not commit credentials, private documents, agency-sensitive material, or controlled technical data.
+Add `skills/<kebab-case-name>/SKILL.md`, keep its dependencies documented, and update this catalog and `.claude-plugin/marketplace.json`. Run `python3 scripts/check_skills.py` before you commit. Check instructions, links, and sample artifacts. Do not commit credentials, private documents, agency-sensitive material, or controlled technical data.
 
 ## Disclaimer
 

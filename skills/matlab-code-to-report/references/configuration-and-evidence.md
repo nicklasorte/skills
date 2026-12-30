@@ -39,6 +39,7 @@ Check what each output represents before describing it: a maximum envelope, a li
 | Evidence | Establishes | Doesn't establish by itself |
 | --- | --- | --- |
 | Static inspection | Implemented operations, configured settings, reachable branches | That it ran, any numeric finding, physical validity |
+| A code comment, tagged or not | A lead to confirm, or what the author intended | What the code does, any number, any source |
 | Successful execution | That a stated run completed with identified inputs | Scientific validity beyond that run |
 | Software tests | The behaviors those tests check | Validation of other scenarios |
 | Hand calculations, limiting cases | The specific check performed | Whole-model correctness |

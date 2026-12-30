@@ -72,15 +72,18 @@ The reviewer works through each lens that applies to the target.
 - **Edge cases:** Test empty inputs, boundary values, and the largest realistic input.
 - **Reproducibility:** Check for hardcoded paths, unseeded random numbers, and dependencies that aren't recorded.
 - **Hygiene:** Check for committed secrets, credentials, or data that isn't cleared for the repo.
-- **Test strength (mutation check):** In a scratch copy, make 5 to 10 small changes that should break results, such as flipping a sign, dropping a dB-to-linear conversion, or shifting an index by one. Run the tests on each. Report how many the tests caught, and list each one they missed as a finding.
+- **Second source for decisions:** For a tool that recommends an action, recompute its top recommendation with a second, independent source for every input it depends on (another projection set, another dataset, another model). Report the recommendation as fragile if it no longer clears its own bar under the second source.
+- **Test strength (mutation check):** In a scratch copy, make 5 to 10 small changes that should break results, such as flipping a sign, dropping a dB-to-linear conversion, or shifting an index by one. Run the tests on each. Report how many the tests caught, and list each one they missed as a finding. When a mutant is applied by text replacement, assert that the replacement matched exactly once and inside the intended function or block (a pattern that also appears in an earlier preset or branch silently mutates the wrong code and the mutant proves nothing).
 
 ### For spectrum and RF analysis
 
 - Check that the propagation model fits the scenario (frequency, distance, terrain, and percentage of time).
 - Check results against physical bounds, such as free-space loss.
 - Check protection criteria (I/N or other) against the cited source.
+- Check every emission limit the work calls "the" limit against the standard's full set: conducted versus radiated (TRP) forms for the equipment class (TS 38.104 OTA limits for BS type 1-O are the basic limit + 9 dB), the regional categories (Category A or B), and whether the band is in the standard at all. Report the result under each limit, or flag the one the work chose.
 - Check whether single worst-case numbers hide the distribution. Ask for a CDF where it matters.
 - Run a sensitivity check on the one or two assumptions that drive the result.
+- Test every figure or table the work calls a check, a bound, or an estimate against the result it describes, for every site and case. For example, a smooth-earth radius should reach the farthest exceeding location over terrain. Make this a pass condition. Where it fails, report where and why, and flag any text that still calls it a check or a bound.
 
 ### For briefs, memos, decks, and filings
 
@@ -102,6 +105,7 @@ Run a second pass that assumes each finding is false until evidence proves it:
 1. Re-run or re-check the evidence for each finding. For code, trace the call chain and search for guards or handlers elsewhere that already prevent the failure. Where possible, write a short test that fails because of the bug.
 2. Mark each finding **CONFIRMED** (reproduced), **PLAUSIBLE** (supported but not reproduced), or **REFUTED**.
 3. Drop refuted findings from the report. Keep a count of how many were dropped.
+4. When two reviewers, or a reviewer and a second check, reach different rankings or recommendations from the same data, report as robust only what both agree on, and label the rest not robust. Don't act on a disputed ranking until a registered test settles it.
 
 ### Re-review: track prior findings
 

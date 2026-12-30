@@ -85,6 +85,24 @@ The page isn't done until you have looked at it.
 
 The review script checks text overlap, off-page or margin text, minimum font size, text and mark contrast, legends, missing alt text, and palette distance under color blindness. It can't judge whether the headline is true or the chart is honest, so you still check the numbers against the analysis output.
 
+## Build figures that live in a repo
+
+When figures go into a paper in a repo, commit the code with them.
+
+- Write one script per figure and one shared helper module (page setup, box and arrow helpers, paths). Add a driver script that rebuilds every figure and removes the review files (`*.review.png`, `*.meta.json`, `*.svg`) that `review.py` and `save()` leave behind.
+- Compute every number in a headline from the data in the script, and assert counts against the raw file and against any number the paper already states, so a changed input fails the build.
+- Label a schematic as an illustration. Don't type scores or counts onto it as if they came from a run.
+- Name the unit in the title (records or radars, not both), and name series as the file defines them.
+
+### Toolkit gotchas found in use
+
+- `OnePager` takes `margin_right` but not `margin_left`. For long y-axis labels, wrap them with `\n`.
+- Layout `hero-right2` has three panels (0 is the wide hero). Use `panel(2)` for a text note with `axis("off")` when you need only two charts.
+- Text on a filled box fails the contrast lint because the lint reads the page background. Draw boxes with a colored outline and dark text instead of a white-on-accent fill, and put text over bars in a bordered box with the page background color.
+- A log-scale bar has no zero. Use a dot-and-line plot and say "log scale" in the subhead.
+- Light basemap land fills (about #E6E6E6) trigger a mark-contrast warning by design. Note the warning in the status entry instead of darkening the land.
+- For site maps, `pyproj` and `shapely` must be installed (`pip install --break-system-packages pyproj shapely`). Decode the `us-atlas` TopoJSON arcs yourself (delta-encoded, then scale and translate), drop FIPS 02, 15, 60, 66, 69, 72 and 78 from the main map, and put legend labels below the map, not inside it, where Florida or Texas markers collide with them.
+
 ## Accessibility and print checks
 
 - **Color:** the highlight must still stand out in grayscale, and no two marks that carry meaning may merge under color-blind simulation. Direct labels cover the rest.

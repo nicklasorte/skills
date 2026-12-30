@@ -35,6 +35,8 @@ KEYWORDS = {
 IDENT = re.compile(r"(?<![\w.])([A-Za-z]\w*)")
 DATA_EXT = re.compile(r"""['"]([^'"\n]+\.(?:mat|xlsx|xls|csv|txt|json|kml|shp|tif|tiff|dt[012]|png))['"]""", re.I)
 NUM_ASSIGN = re.compile(r"^\s*([A-Za-z]\w*)\s*=\s*([-+]?[\d.]+(?:[eE][-+]?\d+)?|\[[^\]]*\]|horzcat\([^)]*\)|[-+]?[\d.]+\s*[:]\s*[\d.]+(?:\s*:\s*[\d.]+)?)\s*;?\s*(%.*)?$")
+# Fixed settings that NUM_ASSIGN skips: text, true or false, number arithmetic, and struct, cell, or indexed targets.
+SET_ASSIGN = re.compile(r"""^\s*([A-Za-z]\w*(?:\.\w+|\{[^}]*\}|\([^)=]*\))*)\s*=\s*('(?:[^']|'')*'|"(?:[^"]|"")*"|true|false|\[[^\]]*\]|[-+*/^().\deE\s]*\d[-+*/^().\deE\s]*?)\s*;?\s*(%.*)?$""")
 DYNAMIC = re.compile(r"\b(feval|str2func|eval|evalin|cellfun|arrayfun)\s*\(\s*(@?)(['\"]?)([A-Za-z]\w*)?")
 
 
@@ -84,6 +86,66 @@ def strip_code(line):
             prev = ch
         i += 1
     return "".join(out), ""
+
+
+
+# Tags that the matlab-code-comments skill writes. Keep the two lists the same.
+TAGS = ("EQ", "ASSUMPTION", "RANDOM", "BRANCH", "CACHE", "OUTPUT", "SOURCE", "CHECK", "TODO")
+TAG = re.compile(r"(?<![A-Za-z])(" + "|".join(TAGS) + r"):\s*")
+
+
+def split_lines(physical):
+    """Return one (code, comment) pair per physical line, with string literals kept in the code.
+
+    Block comments and the text after a "..." continuation count as comments.
+    """
+    out, in_block = [], False
+    for line in physical:
+        s = line.strip()
+        if not in_block and s == "%{":
+            in_block = True
+            out.append(("", ""))
+            continue
+        if in_block:
+            in_block = s != "%}"
+            out.append(("", s if in_block else ""))
+            continue
+        comment = strip_code(line)[1]
+        code = line[:len(line) - len(comment)]
+        for m in re.finditer(r"\.\.\.", code):
+            if strip_code(code[:m.start()] + "%")[1] == "%":  # the dots are outside a string
+                comment = code[m.end():] + comment
+                code = code[:m.end()]
+                break
+        out.append((code, comment.strip().lstrip("%").strip()))
+    return out
+
+
+def find_tags(physical):
+    """List tagged comments. A tag continues over the untagged comment lines directly below it."""
+    pairs = split_lines(physical)
+    found = []
+    for i, (code, comment) in enumerate(pairs):
+        tags = list(TAG.finditer(comment))
+        if not tags:
+            continue
+        # Drop a leading tag from the text. Keep a tag that comes later, because the words before it matter.
+        text = comment[tags[0].end():] if tags[0].start() == 0 else comment
+        code_line = i + 1
+        if not code.strip():
+            j = i + 1
+            while j < len(pairs) and not pairs[j][0].strip():
+                nxt = pairs[j][1]
+                if not nxt or TAG.search(nxt):
+                    break
+                text += " " + nxt
+                j += 1
+            while j < len(pairs) and not pairs[j][0].strip():
+                j += 1
+            code_line = j + 1 if j < len(pairs) else None
+        for tag in dict.fromkeys(t.group(1) for t in tags):
+            found.append({"tag": tag, "text": text.strip(), "line": i + 1, "code_line": code_line})
+    return found
 
 
 def parse_file(path):
@@ -180,7 +242,7 @@ def parse_file(path):
                 continue
             dynamic.append({"via": fn, "target": target if (at or quote) else None,
                             "line": idx, "literal": bool(at or quote)})
-        nm = NUM_ASSIGN.match(line)
+        nm = NUM_ASSIGN.match(line) or SET_ASSIGN.match(line)
         if nm and cur is not None:
             constants.append({"name": nm.group(1), "value": nm.group(2).strip(),
                               "comment": (nm.group(3) or "").lstrip("%").strip(),
@@ -198,7 +260,8 @@ def parse_file(path):
             cur["uses"].append((m.group(1), idx, True))
     return {"blocks": blocks, "data_refs": data_refs, "dynamic": dynamic,
             "constants": constants, "loads": loads, "lines": len(raw),
-            "saves_io": saves_io, "loads_io": loads_io, "cache_checks": cache_checks}
+            "saves_io": saves_io, "loads_io": loads_io, "cache_checks": cache_checks,
+            "comment_tags": find_tags(physical)}
 
 
 def code_for_io(line):
@@ -413,6 +476,7 @@ def main():
     result["data_interfaces"] = dict(sorted(iface.items()))
     result["dynamic_file_io"] = dyn_io
     result["cache_checks"] = {os.path.relpath(p, base): i["cache_checks"] for p, i in parsed.items() if i["cache_checks"]}
+    result["comment_tags"] = {os.path.relpath(p, base): i["comment_tags"] for p, i in parsed.items() if i["comment_tags"]}
     shas = {}
     for r in roots:
         try:
@@ -503,6 +567,15 @@ def write_md(r, out):
         lines += ["## addpath folders not available", "",
                   "The entry adds these folders, but no clone matches. Functions or data from them are missing from this trace.", ""]
         lines += [f"- `{x}`" for x in r["addpath_not_available"]]
+        lines.append("")
+    if r.get("comment_tags"):
+        lines += ["## Tagged comments", "",
+                  "These are leads, not evidence. Confirm each one in the code line before you use it.", "",
+                  "| Tag | Comment | Comment at | Code line |", "| --- | --- | --- | --- |"]
+        rows = [(TAGS.index(t["tag"]), f, t) for f, ts in r["comment_tags"].items() for t in ts]
+        for _, f, t in sorted(rows, key=lambda x: (x[0], x[1], x[2]["line"])):
+            text = t["text"].replace("|", "\\|")
+            lines.append(f"| {t['tag']} | {text} | {f}:{t['line']} | {t['code_line'] or 'none'} |")
         lines.append("")
     if r.get("cache_checks"):
         lines += ["## Cache checks", "",

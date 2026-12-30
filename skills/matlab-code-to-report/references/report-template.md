@@ -70,7 +70,7 @@ One table, every value with units and its code location:
 
 ## 10. Open items
 
-Everything the code couldn't answer: values in data files that aren't in a repo, missing functions, duplicate functions with differing code, and comment-versus-code disagreements that matter.
+Everything the code couldn't answer: values in data files that aren't in a repo, missing functions, duplicate functions with differing code, comment-versus-code disagreements that matter, and unresolved `CHECK:` and `TODO:` comments.
 
 ## 11. Appendix: code traceability
 
