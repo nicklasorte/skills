@@ -5,13 +5,13 @@ description: Coordinate an NTIA meeting package across source-grounded minutes, 
 
 # NTIA-Meeting
 
-Turn meeting evidence into a coherent record and a proposed handoff to review or study work. Run independently from supplied text, attachments, or local files. No repository, pipeline, Saturn integration, or other skill is required. Use `spectrum-meeting-records` as an optional specialist when available.
+Turn meeting evidence into a coherent record and a proposed handoff to review or study work. Run independently from supplied text, attachments, or local files. No repository, pipeline, or other skill is required. Use `spectrum-meeting-records` as an optional specialist when available.
 
 ## Establish the evidence
 
 Identify the meeting, date and time zone when known, source versions, transcript coverage, speaker identification, slides, notes, and approved corrections. Follow the source-grounded meeting workflow below. Unknown dates, speakers, owners, and deadlines remain unknown.
 
-Inspect an existing Saturn or spectrum-systems extraction artifact only if its schema, provenance, source coverage, and evaluation status are available. Do not assume a processor is installed or that a generated artifact is authoritative. Keep the source reference when converting a pipeline record. A blocked pipeline output may inform diagnosis but cannot be presented as a promoted record.
+Inspect an existing extraction artifact only if its schema, provenance, source coverage, and evaluation status are available. Do not assume a processor is installed or that a generated artifact is authoritative. Keep the source reference when converting a pipeline record. A blocked pipeline output may inform diagnosis but cannot be presented as a promoted record.
 
 If extraction tools are absent, create source-grounded draft minutes directly using the existing meeting skill or its available source material. State the manual path. Missing transcript sections limit coverage; they do not establish that no decision or action occurred.
 

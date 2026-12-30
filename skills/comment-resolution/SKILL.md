@@ -50,7 +50,7 @@ The original matrix is authoritative. Common canonical 13-column layout: Comment
 - Apply NTIA Quality Gate when available, without duplicating its checks.
 
 ## Integration
-Module-first: keep schemas and validation logic in the existing spectrum-systems monorepo; reuse the comment-resolution-engine interfaces rather than create a parallel canonical contract. This portable skill contains operational instructions, not a copy of proprietary report data or a standalone engine.
+Module-first: keep schemas and validation logic in the project's existing repository, if it has one; reuse its interfaces rather than create a parallel canonical contract. This portable skill contains operational instructions, not a copy of proprietary report data or a standalone engine.
 
 See `references/quality-checklist.md` and `references/example.md`.
 
