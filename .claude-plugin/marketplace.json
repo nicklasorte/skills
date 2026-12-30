@@ -126,7 +126,7 @@
     },
     {
       "name": "matlab-code-comments",
-      "description": "Use to add, improve, or audit comments and help text in MATLAB code without changing what it does. For \"comment this code,\" \"add help text,\" or to get code ready for matlab-code-to-report.",
+      "description": "Use to add, improve, or audit comments and help text in MATLAB code without changing what it does. For \"comment this code,\" \"add help text,\" making a repo easier for AI to read, or to get code ready for matlab-code-to-report.",
       "source": "./",
       "strict": false,
       "skills": [

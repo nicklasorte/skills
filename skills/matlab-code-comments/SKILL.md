@@ -1,13 +1,13 @@
 ---
 name: "matlab-code-comments"
-description: "Use to add, improve, or audit comments and help text in MATLAB code without changing what it does. For \"comment this code,\" \"add help text,\" or to get code ready for matlab-code-to-report."
+description: "Use to add, improve, or audit comments and help text in MATLAB code without changing what it does. For \"comment this code,\" \"add help text,\" making a repo easier for AI to read, or to get code ready for matlab-code-to-report."
 ---
 
 # MATLAB code comments
 
 Add comments that explain what the code can't say for itself: purpose, units, sources, assumptions, and reasons. Change no executable code, and prove it with the check in step 5.
 
-The comments have two readers: an engineer who opens the file, and the `matlab-code-to-report` skill, which traces the code to write a methodology report.
+The comments have three readers: an engineer who opens the file, an AI that works in the repo, and the `matlab-code-to-report` skill, which traces the code to write a methodology report.
 
 ## Scope
 
@@ -109,6 +109,7 @@ grep -nE '%.*(^|[^A-Za-z])(EQ|ASSUMPTION|RANDOM|BRANCH|CACHE|OUTPUT|SOURCE|CHECK
 - How the code treats `NaN`, `-Inf`, empty input, and values outside the range.
 - A bug fix: what failed, and which test covers it.
 - Shared-folder and `parfor` steps where the order matters.
+- Facts that the code can't show, as listed in "Help AI readers."
 
 **Don't comment these:**
 
@@ -207,11 +208,40 @@ Many files use Windows line endings (CRLF). Write them back the same way. If MAT
 - For a public repo, use only facts from public or cleared material. Don't copy values from private data files, private repos, or local paths into comments.
 - Reply with the file, the check result, and every `CHECK:` and `TODO:` with its line number.
 
+## Help AI readers
+
+An AI can already follow calls, equations, and seeds from the code. Accurate comments that repeat them save it little, and a wrong comment misleads it, because it tends to trust comments. So write fewer comments, and make each one carry a fact that isn't in the code.
+
+**Add these, because no reader can work them out:**
+
+- The reference bandwidth of a power: total (dBm) or density (dBm/MHz).
+- The value and source of an input that's loaded from a file outside the repo, if it's cleared for the repo. Otherwise, name the file and say what it holds.
+- A function or data file that the code needs but the repo doesn't have, and where it lives.
+- Which revision is current. Write `Superseded by name_revN` in the help text of an old file only after the user confirms it. A higher number doesn't prove it.
+- A rule that must not be broken, with its reason: `% Don't reorder these draws. Saved baselines depend on the order.`
+
+Ask the user for these facts in one short list. Don't guess them.
+
+**Keep them true:**
+
+- When code changes, update or delete each comment that describes it in the same commit.
+- Before a file is reused as a new revision, check its comments first. Copied comments are the ones most likely to be wrong.
+
+**Don't add these to help an AI:**
+
+- A generated list of files or an overview of the repo. In a small test on a 306-file MATLAB repo, AI readers with a generated function index gave the same correct answers as readers without it, and used about 10% more tokens.
+- Comments on every line, or a separate tag set for AI. The tags above already work with a text search.
+
+If the repo has no `CLAUDE.md` or `AGENTS.md`, offer a short one, 20 lines or fewer, that holds only what the code can't show: the current entry point, how to run the tests, where the data lives, and rules that aren't obvious. The user confirms each line.
+
 ## How the report skill uses the comments
 
 A comment is a pointer, not evidence. The report must still cite the code line and the original source. Write each tagged comment so that a reader can confirm it from the code beside it. An equation in a comment must match the code, including rounded constants. If a rounded constant differs from the exact value, add a `CHECK:` comment with both numbers.
 
 ## Basis for these rules
+
+- [Testing the effect of code documentation on LLM code understanding](https://arxiv.org/html/2404.03114) and [CodeCrash](https://arxiv.org/pdf/2504.14119): accurate comments gave no significant gain in understanding, and wrong or misleading ones caused large losses.
+- [Evaluating AGENTS.md](https://arxiv.org/html/2602.11988v1): repository overviews didn't help agents find files sooner, and context files raised cost. The authors recommend only minimal, human-written requirements.
 
 - MathWorks, [MATLAB Coding Guidelines](https://github.com/mathworks/MATLAB-Coding-Guidelines): help text before the `arguments` block, comments just before the code, matching indentation, and 120-character lines. This skill keeps the common `%NAME` first line, which departs from the guideline's space after `%`.
 - MathWorks, [Add Help for Your Program](https://www.mathworks.com/help/matlab/matlab_prog/add-help-for-your-program.html): first help line, `See also` line, and the blank line that ends help text.
